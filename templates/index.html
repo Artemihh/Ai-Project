@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Study Planner Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">✨</div>
+                <h2>StudyPlanner</h2>
+            </div>
+            
+            <div class="status-panel">
+                <div class="status-card">
+                    <span class="status-label">Current Day</span>
+                    <h3 class="status-value" id="current-day-display">Day 1</h3>
+                    <button id="next-day-btn" class="btn btn-outline btn-sm">Advance Day</button>
+                </div>
+            </div>
+
+            <div class="add-topic-section form-section glass-panel">
+                <h3>Add New Topic</h3>
+                <form id="add-topic-form">
+                    <div class="form-group">
+                        <label>Topic Name</label>
+                        <input type="text" id="topic-name" required placeholder="e.g. Calculus Ch1">
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="topic-subject" required placeholder="e.g. Math">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group h-half">
+                            <label>Difficulty (1-5)</label>
+                            <input type="number" id="topic-difficulty" min="1" max="5" required>
+                        </div>
+                        <div class="form-group h-half">
+                            <label>Est. Hours</label>
+                            <input type="number" step="0.5" id="topic-hours" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline (Day)</label>
+                        <input type="number" id="topic-deadline" required min="1">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Add Topic</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <h1>Adaptive Dashboard</h1>
+                <div class="ai-controls glass-panel">
+                    <div class="ai-input">
+                        <label>Hours Available Today:</label>
+                        <input type="number" step="0.5" id="hours-available" value="4">
+                    </div>
+                    <button id="generate-plan-btn" class="btn btn-glow">
+                        <span class="icon">🧠</span> Generate AI Plan
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <!-- AI Plan Result -->
+                <section class="plan-section">
+                    <div class="section-header">
+                        <h2>Today's Optimal Plan</h2>
+                        <span class="badge" id="plan-status">Waiting for generation...</span>
+                    </div>
+                    <div id="plan-container" class="plan-cards-container">
+                        <div class="empty-state">Enter available hours and click Generate AI Plan to see your dynamically generated study schedule.</div>
+                    </div>
+                </section>
+
+                <!-- All Topics -->
+                <section class="topics-section">
+                    <div class="section-header">
+                        <h2>All Topics</h2>
+                    </div>
+                    <div id="topics-container" class="topics-list">
+                        <!-- Topic items mapped here -->
+                    </div>
+                </section>
+                
+                <!-- Update Progress -->
+                <section class="update-section glass-panel">
+                    <h2>Manual Update Progress</h2>
+                    <form id="update-progress-form" class="flex-form">
+                        <select id="update-topic-select" required>
+                            <option value="">Select Topic...</option>
+                        </select>
+                        <input type="number" step="0.5" id="update-hours" placeholder="Hours studied" required>
+                        <button type="submit" class="btn btn-secondary">Update</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
